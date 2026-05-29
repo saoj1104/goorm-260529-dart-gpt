@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-wsj-paper: #f7f6f0;
+  --color-wsj-ink: #1a1a1a;
+  --color-wsj-muted: #5c5c5c;
+  --color-wsj-rule: #c4c0b4;
+
+  --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-wsj-paper font-sans text-wsj-ink;
+  }
+}
