@@ -76,9 +76,38 @@ npm run build
 
 ## Vercel 배포
 
-1. GitHub 리포지토리 연결
-2. Environment Variables: `DART_API_KEY`, `OPENAI_API_KEY`
-3. 배포 후 공개 URL에서 접속
+**GitHub 저장소:** https://github.com/saoj1104/goorm-260529-dart-gpt
+
+### 방법 A — Vercel 대시보드 (권장)
+
+CLI 로그인 오류가 나는 경우(Windows 한글 계정명 등) 아래 순서로 진행하세요.
+
+1. [vercel.com/new](https://vercel.com/new) 접속 후 GitHub 로그인
+2. **Import** → `saoj1104/goorm-260529-dart-gpt` 선택
+3. Framework Preset: **Vite** (자동 감지)
+4. **Environment Variables** 추가 (Production · Preview · Development 모두 권장)
+   - `DART_API_KEY` = Open DART API 키
+   - `OPENAI_API_KEY` = OpenAI API 키
+5. **Deploy** 클릭 → 빌드 완료 후 `*.vercel.app` URL에서 확인
+6. 이후 `main` 브랜치에 push할 때마다 자동 재배포
+
+### 방법 B — Vercel CLI
+
+[토큰 발급](https://vercel.com/account/settings/tokens) 후:
+
+```powershell
+$env:VERCEL_TOKEN="발급한_토큰"
+npx vercel link --yes --project goorm-260529-dart-gpt
+npx vercel env add DART_API_KEY production
+npx vercel env add OPENAI_API_KEY production
+npx vercel deploy --prod --yes
+```
+
+### 배포 후 확인
+
+- 홈: `https://<프로젝트명>.vercel.app/`
+- API: `/api/corp-search`, `/api/compare` (서버리스 함수)
+- 환경 변수 미설정 시 검색·GPT 분석이 500 오류로 실패합니다.
 
 ## 프로젝트 구조
 
